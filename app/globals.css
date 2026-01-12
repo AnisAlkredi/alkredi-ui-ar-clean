@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== Brand Tokens (unified) ===== */
+:root{
+  --bg-0: #17063c;
+  --bg-1: #240a57;
+  --bg-2: #2d0b6a;
+
+  --ink: #ffffff;
+  --muted: rgba(255,255,255,.78);
+
+  --teal-main: #12E5C2;
+  --teal-bar:  #0C8F7D;
+
+  --teal-500: var(--teal-main);
+  --teal-700: var(--teal-bar);
+
+  --accent: var(--teal-main);
+  --accent-2: #35B7FF;
+
+  --border: rgba(255,255,255,.12);
+  --card: rgba(255,255,255,.06);
+
+  /* Fonts (set by next/font in layout.tsx) */
+  --font-ar: ui-sans-serif;
+  --font-en: ui-sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body { height: 100%; }
+
+body{
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(53,183,255,.18), transparent 55%),
+    radial-gradient(circle at 100% 0%, rgba(18,229,194,.14), transparent 55%),
+    radial-gradient(circle at 50% 110%, rgba(255,255,255,.10), transparent 55%),
+    linear-gradient(180deg, var(--bg-2), var(--bg-0));
+  font-size: 1.03rem; /* تكبير عام بسيط */
+  line-height: 1.7;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* العربية على مستوى html */
+html[lang="ar"] body{
+  font-family: var(--font-ar), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.07rem; /* تكبير إضافي للعربي */
+  line-height: 1.85;
+  letter-spacing: 0;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* الإنكليزية: لأنك حالياً تضع lang/dir على wrapper داخل صفحة /en */
+div[lang="en"], div[lang="en"] *{
+  font-family: var(--font-en), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.text-muted{ color: var(--muted); }
+.border-brand{ border-color: var(--border); }
+.bg-card{ background: var(--card); }
+
+/* Primary CTA */
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  padding:.85rem 1.2rem;
+  border-radius:9999px;
+  font-weight:800;
+  color:#05322b;
+  background: linear-gradient(135deg, var(--teal-main), #0FDAB9);
+  box-shadow:
+    0 18px 45px rgba(18,229,194,.24),
+    0 8px 22px rgba(53,183,255,.12),
+    inset 0 1px 0 rgba(255,255,255,.65);
+  transition: transform .15s ease, filter .2s ease, box-shadow .2s ease;
+}
+.btn-primary:hover{
+  transform: translateY(-1px);
+  filter: saturate(1.03);
+  box-shadow:
+    0 22px 55px rgba(18,229,194,.30),
+    0 10px 26px rgba(53,183,255,.14),
+    inset 0 1px 0 rgba(255,255,255,.7);
+}
+.btn-primary:active{ transform: translateY(0); }
+
+html { scroll-behavior: smooth; }
+
+/* =========================
+   FIX: Force Arabic font everywhere
+   (prevents Tailwind font-sans overrides)
+   ========================= */
+html[lang="ar"] body,
+html[lang="ar"] body *{
+  font-family: var(--font-ar), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* =========================
+   Arabic typography scale (subtle but visible)
+   ========================= */
+html[lang="ar"]{
+  font-size: 17px; /* يرفع كل شيء بشكل متوازن */
+}
+
+html[lang="ar"] p{
+  line-height: 1.9;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3{
+  letter-spacing: 0;
 }
